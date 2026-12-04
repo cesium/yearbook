@@ -9,6 +9,7 @@ defmodule YearbookWeb.Components.Searchbar do
   import YearbookWeb.CoreComponents
 
   attr :meta, Flop.Meta, required: true
+  attr :id, :string, default: "searchbar"
   attr :placeholder, :string, default: "Pesquisar"
   attr :on_change, :string, default: "filter_changed"
   attr :target, :string, default: nil
@@ -19,13 +20,27 @@ defmodule YearbookWeb.Components.Searchbar do
     ~H"""
     <.form
       for={@form}
-      id="searchbar"
+      id={@id}
       phx-target={@target}
       phx-change={@on_change}
       phx-submit={@on_change}
     >
       <.filter_fields :let={i} form={@form} fields={[name: [op: :ilike_and, type: "search"]]}>
-        <.input field={i.field} label={i.label} type={i.type} phx-debounce={200} {i.rest} />
+        <div class="relative [&>div]:mb-0">
+          <.input
+            field={i.field}
+            label={i.label}
+            type={i.type}
+            phx-debounce={200}
+            placeholder={@placeholder}
+            class="w-full rounded-lg border border-gray-300 bg-white py-2.5 pl-10 pr-4 text-sm text-gray-900 placeholder:text-gray-400 transition focus:border-red-500 focus:ring-1 focus:ring-red-500 focus:outline-none"
+            {i.rest}
+          />
+          <.icon
+            name="hero-magnifying-glass"
+            class="pointer-events-none absolute left-3 top-1/2 size-5 -translate-y-1/2 text-red-600"
+          />
+        </div>
       </.filter_fields>
     </.form>
     """
