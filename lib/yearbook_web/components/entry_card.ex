@@ -4,7 +4,6 @@ defmodule YearbookWeb.Components.EntryCard do
   """
   use Phoenix.Component
   import YearbookWeb.Components.Avatar
-  import YearbookWeb.CoreComponents, only: [icon: 1]
 
   attr :src, :string, default: nil, doc: "The URL of the image to display."
   attr :name, :string, doc: "The name of the user."
@@ -23,10 +22,10 @@ defmodule YearbookWeb.Components.EntryCard do
         aria-hidden="true"
         class="absolute -top-4 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center"
       >
-        <.icon name="hero-map-pin-solid" class="size-6 text-red-600" />
+        <img src="/images/map-pin.svg" alt="" class="size-7 lg:size-9" />
       </div>
-      <div class="flex flex-col items-center gap-3 p-2 bg-gray-50 rounded-2xl border border-gray-200 w-full h-full transition-all">
-        <div class="w-full aspect-square overflow-hidden rounded-xl border border-gray-50">
+      <div class="flex flex-col items-center gap-3 p-1 bg-gray-50/85 rounded-2xl border border-border w-full h-full transition-all">
+        <div class="w-full aspect-square overflow-hidden rounded-md border border-border">
           <%= if @src do %>
             <img src={@src} alt={@name} class="w-full h-full object-cover" />
           <% else %>
@@ -36,11 +35,11 @@ defmodule YearbookWeb.Components.EntryCard do
           <% end %>
         </div>
 
-        <div class="text-center w-full">
-          <h1 class="font-bold text-gray-900 text-sm md:text-base leading-tight">
+        <div class="text-center w-full pb-3 pt-2">
+          <h1 class="font-bold text-gray-900 font-orbitron text-sm md:text-base leading-tight">
             {@name}
           </h1>
-          <p class="italic text-[11px] md:text-xs text-gray-500 mt-2 line-clamp-3 leading-relaxed">
+          <p class="italic text-xs md:text-sm text-gray-500 mt-1 line-clamp-3 leading-relaxed">
             "{@text}"
           </p>
         </div>
