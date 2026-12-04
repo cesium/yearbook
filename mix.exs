@@ -52,6 +52,8 @@ defmodule Yearbook.MixProject do
       {:ecto_sql, "~> 3.13"},
       {:postgrex, ">= 0.0.0"},
       {:phoenix_html, "~> 4.1"},
+      {:flop, "~> 0.29.2"},
+      {:flop_phoenix, "~> 0.27.0"},
 
       # uploads
       {:waffle_ecto, "~> 0.0.12"},
