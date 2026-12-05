@@ -19,30 +19,29 @@ defmodule YearbookWeb.YearbookLive.Index do
   end
 
   def handle_params(params, _url, socket) do
-    page = params["page"] || "1"
     new_filters = Map.take(params, ["masters", "year"])
     current_filters = Map.merge(socket.assigns.filters, new_filters)
 
-    results =
-      Entries.list_accepted_entries_pagination(Map.merge(current_filters, %{"page" => page}))
+    {entries, meta} = Entries.list_accepted_entries(params)
 
     socket =
       socket
-      |> assign(entries: results.entries)
+      |> assign(entries: entries)
+      |> assign(meta: meta)
       |> assign(filters: current_filters)
       |> assign(params: params)
-      |> assign(current_page_num: results.current_page)
-      |> assign(total_pages: results.total_pages)
-      |> assign(total_count: results.total_count)
+      |> assign(current_page_num: meta.current_page)
+      |> assign(total_pages: meta.total_pages)
+      |> assign(total_count: meta.total_count)
 
     {:noreply, socket}
   end
 
   def handle_event("filter_changed", params, socket) do
     new_params =
-      params
-      |> Map.take(["masters", "year"])
-      |> Map.put("page", 1)
+      socket.assigns.params
+      |> Map.merge(Map.delete(params, "_target"))
+      |> Map.put("page", "1")
 
     {:noreply, push_patch(socket, to: ~p"/yearbook?#{new_params}")}
   end
