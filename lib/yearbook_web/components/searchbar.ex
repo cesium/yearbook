@@ -30,7 +30,6 @@ defmodule YearbookWeb.Components.Searchbar do
           <div class="relative">
             <.input
               field={i.field}
-              label={i.label}
               type={i.type}
               phx-debounce={200}
               placeholder={@placeholder}
