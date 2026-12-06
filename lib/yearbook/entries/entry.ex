@@ -5,6 +5,14 @@ defmodule Yearbook.Entries.Entry do
 
   use Ecto.Schema
   import Ecto.Changeset
+  use Flop.Schema
+
+  @flop_options [
+    filterable: [:name, :masters, :year],
+    sortable: [:year, :name],
+    default_order: %{order_by: [:year, :name], order_directions: [:desc, :asc]},
+    default_limit: 10
+  ]
 
   @required_fields ~w(photo name text year)a
   @optional_fields ~w(status masters)a
