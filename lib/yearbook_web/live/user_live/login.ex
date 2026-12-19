@@ -26,7 +26,7 @@ defmodule YearbookWeb.UserLive.Login do
       <div class="z-10 flex justify-end items-center grow h-full w-full sm:bg-transparent">
         <div class="flex flex-col gap-6 bg-white w-full md:w-125 h-fit rounded-2xl py-8 px-5 md:p-8 my-auto mx-0 md:mx-5 sm:shadow-xl">
           <div class="flex flex-col gap-2">
-            <h1 class="text-4xl font-bold tracking-normal text-main">{gettext("LOG IN")}</h1>
+            <h1 class="text-4xl font-orbitron font-semibold tracking-normal text-main">{gettext("LOG IN")}</h1>
           </div>
           <.form
             :let={f}
