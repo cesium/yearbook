@@ -94,7 +94,7 @@ msgstr ""
 msgid "A carregar foto..."
 msgstr ""
 
-#: lib/yearbook_web/live/user_live/login.ex:60
+#: lib/yearbook_web/live/user_live/login.ex:69
 #, elixir-autogen, elixir-format
 msgid "Ainda não tem uma conta?"
 msgstr ""
@@ -105,7 +105,7 @@ msgid "Backoffice"
 msgstr ""
 
 #: lib/yearbook_web/live/user_live/forgot_password.ex:31
-#: lib/yearbook_web/live/user_live/login.ex:44
+#: lib/yearbook_web/live/user_live/login.ex:46
 #: lib/yearbook_web/live/user_live/registration.ex:27
 #, elixir-autogen, elixir-format
 msgid "Email"
@@ -143,7 +143,7 @@ msgstr "Se existir uma conta associada a esse email, receberá em breve instruç
 msgid "Nome"
 msgstr ""
 
-#: lib/yearbook_web/live/user_live/login.ex:53
+#: lib/yearbook_web/live/user_live/login.ex:55
 #: lib/yearbook_web/live/user_live/registration.ex:36
 #, elixir-autogen, elixir-format
 msgid "Palavra-passe"
@@ -171,7 +171,7 @@ msgstr ""
 
 #: lib/yearbook_web/components/layouts.ex:71
 #: lib/yearbook_web/components/navbar.ex:182
-#: lib/yearbook_web/live/user_live/login.ex:64
+#: lib/yearbook_web/live/user_live/login.ex:73
 #, elixir-autogen, elixir-format
 msgid "Registar-se"
 msgstr ""
@@ -258,7 +258,7 @@ msgstr ""
 msgid "Anterior"
 msgstr ""
 
-#: lib/yearbook_web/components/core_components.ex:377
+#: lib/yearbook_web/components/core_components.ex:392
 #, elixir-autogen, elixir-format
 msgid "Ações"
 msgstr ""
@@ -327,7 +327,7 @@ msgstr ""
 msgid "Escolhe uma nova palavra-passe para a tua conta."
 msgstr ""
 
-#: lib/yearbook_web/live/user_live/login.ex:73
+#: lib/yearbook_web/live/user_live/login.ex:83
 #, elixir-autogen, elixir-format
 msgid "Esqueceu-se da palavra-passe?"
 msgstr ""
@@ -364,22 +364,27 @@ msgstr "Este link de redefinição da palavra-passe é inválido ou expirou."
 msgid "Your password has been reset. You can now log in."
 msgstr "A palavra-passe foi redefinida. Já pode iniciar sessão."
 
-#: lib/yearbook_web/live/user_live/login.ex:81
+#: lib/yearbook_web/live/user_live/login.ex:65
 #, elixir-autogen, elixir-format, fuzzy
 msgid "Iniciar Sessão"
 msgstr ""
 
-#: lib/yearbook_web/live/user_live/login.ex:56
+#: lib/yearbook_web/live/user_live/login.ex:58
 #, elixir-autogen, elixir-format
 msgid "Introduza a sua palavra-passe"
 msgstr ""
 
-#: lib/yearbook_web/live/user_live/login.ex:48
+#: lib/yearbook_web/live/user_live/login.ex:50
 #, elixir-autogen, elixir-format
 msgid "Introduza o seu email"
 msgstr ""
 
-#: lib/yearbook_web/live/user_live/login.ex:29
+#: lib/yearbook_web/live/user_live/login.ex:30
 #, elixir-autogen, elixir-format
 msgid "LOG IN"
+msgstr ""
+
+#: lib/yearbook_web/components/core_components.ex:308
+#, elixir-autogen, elixir-format, fuzzy
+msgid "Mostrar palavra-passe"
 msgstr ""
