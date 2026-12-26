@@ -2,20 +2,36 @@ defmodule YearbookWeb.UserLive.ForgotPassword do
   @moduledoc """
   Forgot Password Page
   """
-  use YearbookWeb, :auth_view
+  use YearbookWeb, :forgot_password_view
 
   @impl true
   @spec render(any()) :: Phoenix.LiveView.Rendered.t()
   def render(assigns) do
     ~H"""
-    <div class="flex flex-col gap-4 md:gap-0 md:flex-row h-full w-full p-4">
-      <div class="z-10 flex justify-end items-center grow h-full w-full sm:bg-transparent">
-        <div class="flex flex-col gap-6 bg-white w-full md:w-125 h-fit rounded-2xl py-8 px-5 md:p-8 my-auto mx-0 md:mx-5 sm:shadow-xl">
-          <div class="flex flex-col gap-2">
-            <h1 class="text-4xl font-bold tracking-normal text-black">
-              {gettext("Redefinir palavra-passe")}
-            </h1>
-          </div>
+    <div class="grid min-h-[calc(100svh-1rem)] w-full overflow-hidden rounded-lg bg-white md:grid-cols-2">
+      <section
+        aria-label={gettext("Logótipo Yearbook")}
+        class="flex min-h-56 items-center justify-center bg-white p-8 md:min-h-full"
+        style="background-image: url('/images/geometric-pattern.svg'); background-repeat: repeat; background-size: 1349px 189px;"
+      >
+        <img
+          src={~p"/images/Logo.svg"}
+          alt={gettext("Yearbook — Engenharia Informática")}
+          class="h-auto w-64 max-w-full sm:w-72"
+        />
+      </section>
+
+      <main class="flex items-center justify-center px-6 py-12 sm:px-10 lg:px-16">
+        <div class="w-full max-w-sm">
+          <h1 class="font-orbitron text-2xl font-bold tracking-tight text-main sm:text-3xl">
+            FORGOT PASSWORD
+          </h1>
+          <p class="mt-4 text-xs leading-relaxed text-gray-600">
+            {gettext(
+              "Não te preocupes. Introduz o teu email e enviaremos um link para redefinires a tua palavra-passe."
+            )}
+          </p>
+
           <.form
             :let={f}
             for={@form}
@@ -23,23 +39,27 @@ defmodule YearbookWeb.UserLive.ForgotPassword do
             action={~p"/users/forgot-password"}
             phx-submit="submit_email"
             phx-trigger-action={@trigger_submit}
-            class="flex flex-col gap-4"
+            class="mt-5"
           >
             <.input
               field={f[:email]}
               type="email"
               label={gettext("Email")}
+              placeholder={gettext("Introduza o seu email")}
               autocomplete="username"
               required
-              class="w-full"
+              class="h-11 rounded-md border-gray-300 px-3 text-sm focus:border-main focus:ring-main/20"
             />
 
-            <.button class="w-full h-12 rounded-lg bg-black cursor-pointer text-white font-semibold hover:bg-black/90 transition disabled:opacity-50 disabled:cursor-not-allowed">
+            <button
+              type="submit"
+              class="mt-1 h-11 w-full cursor-pointer rounded-md bg-main text-sm font-semibold text-white transition hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-main focus:ring-offset-2"
+            >
               {gettext("Enviar")}
-            </.button>
+            </button>
           </.form>
         </div>
-      </div>
+      </main>
     </div>
     """
   end

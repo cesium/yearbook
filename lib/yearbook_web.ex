@@ -81,6 +81,15 @@ defmodule YearbookWeb do
     end
   end
 
+  def forgot_password_view do
+    quote do
+      use Phoenix.LiveView,
+        layout: {YearbookWeb.Layouts, :forgot_password}
+
+      unquote(html_helpers())
+    end
+  end
+
   def landing_view do
     quote do
       use Phoenix.LiveView,
