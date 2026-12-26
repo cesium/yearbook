@@ -281,23 +281,38 @@ defmodule YearbookWeb.CoreComponents do
     <div class="mb-3">
       <label>
         <span :if={@label} class="block mb-1 text-sm font-medium text-gray-800">{@label}</span>
-        <input
-          type={@type}
-          name={@name}
-          id={@id}
-          value={Form.normalize_value(@type, @value)}
-          class={[
-            "w-full rounded-lg border bg-white border-black/40 px-3.5 py-2.5 text-sm placeholder:text-gray-400",
-            if(@class && String.contains?(to_string(@class), "focus:"),
-              do: nil,
-              else: "focus:border-black focus:ring-2 focus:ring-black/30 focus:outline-none"
-            ),
-            @class,
-            @errors != [] &&
-              (@error_class || "border-red-400 focus:border-red-500 focus:ring-red-200")
-          ]}
-          {@rest}
-        />
+        <div class="relative">
+          <input
+            type={@type}
+            name={@name}
+            id={@id}
+            value={Form.normalize_value(@type, @value)}
+            class={[
+              "w-full rounded-lg border bg-white border-black/40 py-2.5 text-sm placeholder:text-gray-400",
+              if(@type == "password", do: "pl-3.5 pr-11", else: "px-3.5"),
+              if(@class && String.contains?(to_string(@class), "focus:"),
+                do: nil,
+                else: "focus:border-black focus:ring-2 focus:ring-black/30 focus:outline-none"
+              ),
+              @class,
+              @errors != [] &&
+                (@error_class || "border-red-400 focus:border-red-500 focus:ring-red-200")
+            ]}
+            {@rest}
+          />
+          <button
+            :if={@type == "password"}
+            type="button"
+            phx-click={toggle_password(@id)}
+            class="absolute inset-y-0 right-0 flex items-center px-3 text-gray-500 hover:text-black cursor-pointer"
+            aria-label={gettext("Mostrar palavra-passe")}
+          >
+            <span id={"#{@id}-eye"}><.icon name="hero-eye-solid" class="size-5" /></span>
+            <span id={"#{@id}-eye-slash"} class="hidden">
+              <.icon name="hero-eye-slash-solid" class="size-5" />
+            </span>
+          </button>
+        </div>
       </label>
       <.error :for={msg <- @errors}>{msg}</.error>
     </div>
@@ -455,6 +470,12 @@ defmodule YearbookWeb.CoreComponents do
   end
 
   ## JS Commands
+
+  def toggle_password(id) do
+    JS.toggle_attribute({"type", "password", "text"}, to: "##{id}")
+    |> JS.toggle_class("hidden", to: "##{id}-eye")
+    |> JS.toggle_class("hidden", to: "##{id}-eye-slash")
+  end
 
   def show(js \\ %JS{}, selector) do
     JS.show(js,

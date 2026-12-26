@@ -47,7 +47,7 @@ defmodule YearbookWeb.UserLive.ForgotPassword do
   @impl true
   def mount(_params, _session, socket) do
     form = to_form(%{}, as: "user")
-    {:ok, assign(socket, form: form, trigger_submit: false)}
+    {:ok, assign(socket, form: form, trigger_submit: false, auth_panel: true)}
   end
 
   @impl true
