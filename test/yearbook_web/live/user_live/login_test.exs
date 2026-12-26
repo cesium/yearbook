@@ -52,7 +52,7 @@ defmodule YearbookWeb.UserLive.LoginTest do
 
       {:ok, _login_live, login_html} =
         lv
-        |> element("a[href='/users/register'].text-black", "Registar-se")
+        |> element("a[href='/users/register'].text-main", "Registar-se")
         |> render_click()
         |> follow_redirect(conn, ~p"/users/register")
 
