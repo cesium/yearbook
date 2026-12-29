@@ -1,0 +1,12 @@
+<.error_page
+  status_code="404"
+  title={gettext("Página não encontrada")}
+  description_lines={[
+    gettext(
+      "Não foi possível encontrar a página que procuras. Pode ter sido movida ou eliminada."
+    ),
+    gettext("Visita a nossa página inicial para explorares outros conteúdos.")
+  ]}
+  primary_action={%{label: gettext("Voltar ao início"), href: ~p"/"}}
+  secondary_action={%{label: gettext("Contactar suporte"), href: "mailto:contact@example.com"}}
+/>
