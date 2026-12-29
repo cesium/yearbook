@@ -369,3 +369,28 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "Your password has been reset. You can now log in."
 msgstr ""
+
+#: lib/yearbook_web/controllers/error_html/404.html.heex:11
+#, elixir-autogen, elixir-format
+msgid "Contactar suporte"
+msgstr ""
+
+#: lib/yearbook_web/controllers/error_html/404.html.heex:5
+#, elixir-autogen, elixir-format
+msgid "Não foi possível encontrar a página que procuras. Pode ter sido movida ou eliminada."
+msgstr ""
+
+#: lib/yearbook_web/controllers/error_html/404.html.heex:3
+#, elixir-autogen, elixir-format
+msgid "Página não encontrada"
+msgstr ""
+
+#: lib/yearbook_web/controllers/error_html/404.html.heex:8
+#, elixir-autogen, elixir-format
+msgid "Visita a nossa página inicial para explorares outros conteúdos."
+msgstr ""
+
+#: lib/yearbook_web/controllers/error_html/404.html.heex:10
+#, elixir-autogen, elixir-format
+msgid "Voltar ao início"
+msgstr ""

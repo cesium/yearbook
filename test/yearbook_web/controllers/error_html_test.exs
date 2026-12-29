@@ -36,6 +36,36 @@ defmodule YearbookWeb.ErrorHTMLTest do
            |> LazyHTML.attribute("href") == ["/assets/css/app.css"]
   end
 
+  test "renders 404.html in English" do
+    Gettext.put_locale(YearbookWeb.Gettext, "en")
+
+    html = render_to_string(YearbookWeb.ErrorHTML, "404", "html", [])
+    doc = LazyHTML.from_document(html)
+
+    assert doc |> LazyHTML.query("html") |> LazyHTML.attribute("lang") == ["en"]
+    assert doc |> LazyHTML.query("h1") |> LazyHTML.text() |> String.trim() == "Page not found"
+
+    page_text = LazyHTML.text(doc)
+
+    assert page_text =~
+             "We couldn't find the page you're looking for. It may have been moved or deleted."
+
+    assert page_text =~ "Visit our home page to explore other content."
+
+    links =
+      doc
+      |> LazyHTML.query("a")
+      |> Enum.map(fn link ->
+        {
+          link |> LazyHTML.attribute("href") |> List.first(),
+          link |> LazyHTML.text() |> String.trim()
+        }
+      end)
+
+    assert {"/", "Back to home"} in links
+    assert {"mailto:contact@example.com", "Contact support"} in links
+  end
+
   test "renders 500.html" do
     assert render_to_string(YearbookWeb.ErrorHTML, "500", "html", []) == "Internal Server Error"
   end
