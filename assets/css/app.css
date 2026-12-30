@@ -16,6 +16,7 @@
    --font-inter: "Inter", sans-serif; 
    --color-app-bg: #FFFFFF;
    --color-main: #BD2020;
+   --color-border: #E6E6E6; 
 }
 
 input[type="radio"] {
