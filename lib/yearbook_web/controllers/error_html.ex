@@ -19,7 +19,6 @@ defmodule YearbookWeb.ErrorHTML do
   attr :title, :string, required: true
   attr :description_lines, :list, required: true
   attr :primary_action, :map, required: true
-  attr :secondary_action, :map, default: nil
 
   defp error_page(assigns) do
     ~H"""
@@ -71,14 +70,6 @@ defmodule YearbookWeb.ErrorHTML do
                 class="inline-flex items-center justify-center rounded-xl bg-main px-6 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-main/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-main"
               >
                 {@primary_action.label}
-              </.link>
-
-              <.link
-                :if={@secondary_action}
-                href={@secondary_action.href}
-                class="inline-flex items-center justify-center rounded-xl bg-white/95 px-6 py-3 text-sm font-semibold text-slate-800 shadow-xs ring-1 ring-slate-200/80 transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-400"
-              >
-                {@secondary_action.label}
               </.link>
             </div>
           </section>

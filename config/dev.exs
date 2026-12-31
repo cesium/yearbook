@@ -22,7 +22,7 @@ config :yearbook, YearbookWeb.Endpoint,
   http: [ip: {127, 0, 0, 1}, port: String.to_integer(System.get_env("PORT") || "4000")],
   check_origin: false,
   code_reloader: true,
-  debug_errors: true,
+  debug_errors: false,
   secret_key_base: "toBxYWU5nT01nec8XKzZfb0p+EPB0jvLPmHn2JsrJQAuOpv+UeF8BqBWH4rfwg7p",
   watchers: [
     esbuild: {Esbuild, :install_and_run, [:yearbook, ~w(--sourcemap=inline --watch)]},

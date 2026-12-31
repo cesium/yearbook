@@ -29,7 +29,6 @@ defmodule YearbookWeb.ErrorHTMLTest do
       end)
 
     assert {"/", "Voltar ao início"} in links
-    assert {"mailto:contact@example.com", "Contactar suporte"} in links
 
     assert doc
            |> LazyHTML.query("link[rel='stylesheet']")
@@ -63,7 +62,6 @@ defmodule YearbookWeb.ErrorHTMLTest do
       end)
 
     assert {"/", "Back to home"} in links
-    assert {"mailto:contact@example.com", "Contact support"} in links
   end
 
   test "renders 500.html" do
@@ -78,7 +76,6 @@ defmodule YearbookWeb.ErrorHTMLTest do
 
     assert body =~ "Página não encontrada"
     assert body =~ ~s(href="/")
-    assert body =~ ~s(href="mailto:contact@example.com")
     refute body =~ "NoRouteError"
     refute body =~ "Phoenix.Router"
   end
